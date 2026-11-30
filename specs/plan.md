@@ -16,7 +16,7 @@ erDiagram
     CLASE {
         int id PK
         str nombre
-        str codigo UK
+        str codigo
     }
     NINO {
         int id PK
@@ -33,7 +33,7 @@ erDiagram
     PREGUNTA {
         int id PK
         str enunciado
-        json opciones
+        str opciones
         str respuesta_correcta
         int actividad_id FK
     }
