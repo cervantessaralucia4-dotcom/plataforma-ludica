@@ -5,11 +5,11 @@ la API y el script entregar.py los leen de este archivo.
 """
 
 APRENDIZ = "Sara Cervantes"
-CURSO = "Geografía deColombia"
+CURSO = "Geografía de Colombia"
 MECANICA = "Niveles"
 
 # Dirección pública de la aplicación desplegada.
 # Ejemplo: "https://plataforma-ludica-abcd.onrender.com"
-URL_PUBLICA = ""
+URL_PUBLICA = "https://plataforma-ludica-0wda.onrender.com"
 
 VERSION = "0.1.0"
