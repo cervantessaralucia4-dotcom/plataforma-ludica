@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titulo %}Entrar a jugar{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado">
+    <h1>Entrar a la clase</h1>
+    <p class="subtitulo">Escribe el código de tu clase para elegir tu alias y avatar.</p>
+  </header>
+
+  {% if error %}
+  <p class="alerta alerta-error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  <section class="tarjeta">
+    <form id="form-codigo" class="formulario" method="post" action="/entrar">
+      <label class="etiqueta" for="codigo">Código de clase</label>
+      <input
+        id="codigo"
+        name="codigo"
+        type="text"
+        class="entrada"
+        value="{{ codigo }}"
+        placeholder="Ej: COL401"
+        maxlength="6"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="boton boton-principal">Continuar</button>
+    </form>
+  </section>
+
+  <nav class="enlaces">
+    <a class="boton" href="/">Volver al inicio</a>
+  </nav>
+</main>
+<script>
+  const formCodigo = document.getElementById("form-codigo");
+  const campoCodigo = document.getElementById("codigo");
+  if (formCodigo && campoCodigo) {
+    campoCodigo.addEventListener("input", () => {
+      campoCodigo.value = campoCodigo.value.toUpperCase();
+    });
+    formCodigo.addEventListener("submit", (evento) => {
+      const valor = campoCodigo.value.trim().toUpperCase();
+      if (valor) {
+        evento.preventDefault();
+        window.location.href = `/entrar/${encodeURIComponent(valor)}`;
+      }
+    });
+  }
+</script>
+{% endblock %}

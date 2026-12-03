@@ -1,8 +1,11 @@
 """Carga inicial idempotente de contenido del curso Geografía de Colombia."""
 
+import os
+
 from sqlmodel import Session, select
 
-from app.modelos import Actividad, Clase, Nino, Pregunta
+from app.modelos import Actividad, Clase, Docente, Nino, Pregunta
+from app.servicios.docentes import crear_docente
 
 NINOS_INICIALES = [
     ("Jaguar Veloz", "jaguar"),
@@ -155,3 +158,13 @@ def cargar_datos_iniciales(sesion: Session) -> None:
             )
 
     sesion.commit()
+
+
+def cargar_docente_inicial(sesion: Session) -> None:
+    """Crea el usuario docente inicial si DOCENTE_CONTRASENA existe y no hay docentes."""
+    contrasena = os.getenv("DOCENTE_CONTRASENA", "").strip()
+    if not contrasena:
+        return
+    if sesion.exec(select(Docente)).first() is not None:
+        return
+    crear_docente(sesion, "docente", contrasena)

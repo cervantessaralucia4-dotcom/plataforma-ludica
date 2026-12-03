@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block titulo %}Actividades de juego{% endblock %}
+
+{% block contenido %}
+<main class="contenedor">
+  <header class="encabezado perfil-nino">
+    <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="72" height="72">
+    <h1>¡Hola, {{ nino.alias }}!</h1>
+    <p class="subtitulo">Elige una actividad para comenzar a explorar Colombia.</p>
+  </header>
+
+  <section class="tarjeta lista-actividades">
+    {% for actividad in actividades %}
+    <article class="actividad-item">
+      <div class="actividad-info">
+        <span class="insignia">Nivel {{ actividad.orden }}</span>
+        <h2>{{ actividad.titulo }}</h2>
+        {% if actividad.descripcion %}
+        <p class="ayuda">{{ actividad.descripcion }}</p>
+        {% endif %}
+      </div>
+      {% if actividad.orden in niveles_abiertos %}
+      <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+      {% else %}
+      <span class="nivel-cerrado">Nivel cerrado</span>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <form class="enlaces" method="post" action="/salir">
+    <button type="submit" class="boton">Salir</button>
+  </form>
+</main>
+{% endblock %}

@@ -56,3 +56,6 @@ Roles: docente y niño. El niño entra con código de clase y avatar, sin correo
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
 - En `crear_tablas()` se debe importar `app.modelos` antes de llamar a `SQLModel.metadata.create_all(motor)` para registrar las tablas en la metadata.
 - Cuando el entorno local usa Python 3.9 y CI usa Python 3.13, usar `Optional[T]` y `List[T]` de `typing` en modelos SQLModel y esquemas Pydantic evita errores de ejecución con `|`.
+- En `Intento`, el campo `fecha` en hora de Colombia (`UTC-5`, sin zona horaria) se declara con `sa_column=Column(DateTime)` para evitar rechazos de SQLModel con fechas naive.
+- Los campos de formulario HTML en rutas FastAPI se declaran con `Annotated[T, Form()]` para evitar el aviso `B008` de Ruff.
+- La creación del docente inicial (`cargar_docente_inicial`) se ejecuta en `lifespan` de forma independiente a `cargar_datos_iniciales` para garantizar su creación aun cuando la base de datos ya contenga clases.

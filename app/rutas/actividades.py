@@ -1,17 +1,14 @@
 """Rutas REST para la gestión de actividades del curso."""
 
-from typing import Annotated, List
+from typing import List
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlmodel import Session
+from fastapi import APIRouter, HTTPException, Response, status
 
-from app.db import obtener_sesion
 from app.esquemas import ActividadEntrada, ActividadSalida
+from app.rutas.dependencias import DocenteDep, SesionDep
 from app.servicios import actividades as servicio
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
-
-SesionDep = Annotated[Session, Depends(obtener_sesion)]
 
 
 @router.get("", response_model=List[ActividadSalida])
@@ -21,7 +18,7 @@ def listar_actividades(sesion: SesionDep):
 
 
 @router.post("", response_model=ActividadSalida, status_code=status.HTTP_201_CREATED)
-def crear_actividad(datos: ActividadEntrada, sesion: SesionDep):
+def crear_actividad(datos: ActividadEntrada, sesion: SesionDep, _docente: DocenteDep):
     """Crea una nueva actividad con sus preguntas."""
     return servicio.crear_actividad(sesion, datos)
 
@@ -36,7 +33,9 @@ def obtener_actividad(actividad_id: int, sesion: SesionDep):
 
 
 @router.put("/{actividad_id}", response_model=ActividadSalida)
-def actualizar_actividad(actividad_id: int, datos: ActividadEntrada, sesion: SesionDep):
+def actualizar_actividad(
+    actividad_id: int, datos: ActividadEntrada, sesion: SesionDep, _docente: DocenteDep
+):
     """Actualiza una actividad existente y reemplaza sus preguntas."""
     actividad = servicio.actualizar_actividad(sesion, actividad_id, datos)
     if actividad is None:
@@ -45,7 +44,7 @@ def actualizar_actividad(actividad_id: int, datos: ActividadEntrada, sesion: Ses
 
 
 @router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar_actividad(actividad_id: int, sesion: SesionDep):
+def eliminar_actividad(actividad_id: int, sesion: SesionDep, _docente: DocenteDep):
     """Elimina una actividad y sus preguntas."""
     if not servicio.eliminar_actividad(sesion, actividad_id):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Actividad no encontrada")

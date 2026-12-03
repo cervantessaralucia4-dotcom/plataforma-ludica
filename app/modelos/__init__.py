@@ -1,10 +1,12 @@
 """Modelos de datos del MVP con SQLModel."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import List, Optional
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, DateTime
 from sqlmodel import Field, SQLModel
+
+from app.servicios.fechas import ahora_colombia
 
 
 class Clase(SQLModel, table=True):
@@ -52,7 +54,15 @@ class Intento(SQLModel, table=True):
     aciertos: int
     total: int
     duracion_segundos: int
-    fecha: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    fecha: datetime = Field(default_factory=ahora_colombia, sa_column=Column(DateTime))
 
 
-__all__ = ["Clase", "Nino", "Actividad", "Pregunta", "Intento"]
+class Docente(SQLModel, table=True):
+    """Docente autorizado para gestionar actividades y consultar reportes."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True, index=True)
+    hash_contrasena: str
+
+
+__all__ = ["Clase", "Nino", "Actividad", "Pregunta", "Intento", "Docente"]
